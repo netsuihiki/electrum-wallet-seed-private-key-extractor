@@ -14,3 +14,7 @@ def make_wallet():
             "encrypted": False,
             "keys": [{"path": "m/0'", "key_ref": "a1b2c3d4e5f60708"}],
         },
+    }
+
+
+class ElectrumKeydumpTests(unittest.TestCase):
