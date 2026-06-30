@@ -18,3 +18,6 @@ def make_wallet():
 
 
 class ElectrumKeydumpTests(unittest.TestCase):
+    def test_bip32_path_parse_and_format(self):
+        parsed = core.parse_bip32_path("m/44'/60'/0'/0")
+        self.assertEqual(len(parsed), 4)
