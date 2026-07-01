@@ -24,3 +24,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertTrue(parsed[0]["hardened"])
         self.assertFalse(parsed[-1]["hardened"])
         self.assertEqual(core.format_bip32_path(parsed), "m/44'/60'/0'/0")
+        with self.assertRaises(ValueError):
+            core.parse_bip32_path("44'/0")
+        with self.assertRaises(ValueError):
