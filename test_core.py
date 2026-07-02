@@ -27,3 +27,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.parse_bip32_path("44'/0")
         with self.assertRaises(ValueError):
+            core.parse_bip32_path("m/not-a-number")
+
+    def test_seed_version_and_structure(self):
