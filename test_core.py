@@ -34,3 +34,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertEqual(core.detect_seed_version(wallet), 13)
         structural = core.verify_wallet(wallet)
         self.assertTrue(structural["valid"])
+        self.assertEqual(structural["keystore_types"], ["bip32"])
+        with self.assertRaises(ValueError):
+            core.detect_seed_version({"wallet_type": "standard"})
