@@ -30,3 +30,7 @@ class ElectrumKeydumpTests(unittest.TestCase):
             core.parse_bip32_path("m/not-a-number")
 
     def test_seed_version_and_structure(self):
+        wallet = core.parse_wallet(json.dumps(make_wallet()))
+        self.assertEqual(core.detect_seed_version(wallet), 13)
+        structural = core.verify_wallet(wallet)
+        self.assertTrue(structural["valid"])
