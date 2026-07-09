@@ -8,3 +8,6 @@ import re
 from pathlib import Path
 
 PATH_SEGMENT = re.compile(r"^(\d+)(')?$")
+MASK = "[redacted]"
+
+
