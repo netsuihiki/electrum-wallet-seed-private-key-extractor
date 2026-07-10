@@ -11,3 +11,6 @@ from . import __version__, core
 
 def build_parser():
     parser = argparse.ArgumentParser(
+        prog="electrum-key-extractor",
+        description="Offline Electrum wallet JSON parser, seed_version auditor and redacting exporter.",
+    )
