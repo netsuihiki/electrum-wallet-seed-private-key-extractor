@@ -37,3 +37,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertEqual(structural["keystore_types"], ["bip32"])
         with self.assertRaises(ValueError):
             core.detect_seed_version({"wallet_type": "standard"})
+
+    def test_repair_wrapped_json_and_reject_garbage(self):
+        raw = "\ufeffjunk before " + json.dumps(make_wallet()) + " junk after"
