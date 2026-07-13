@@ -40,3 +40,7 @@ class ElectrumKeydumpTests(unittest.TestCase):
 
     def test_repair_wrapped_json_and_reject_garbage(self):
         raw = "\ufeffjunk before " + json.dumps(make_wallet()) + " junk after"
+        wallet = core.parse_wallet(raw, repair=True)
+        self.assertEqual(wallet["seed_version"], 13)
+        with self.assertRaises(ValueError):
+            core.parse_wallet("no json here", repair=True)
