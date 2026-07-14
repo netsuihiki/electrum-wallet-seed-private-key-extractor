@@ -14,3 +14,6 @@ MASK = "[redacted]"
 def parse_bip32_path(path):
     if not isinstance(path, str) or not path.startswith("m/"):
         raise ValueError("derivation path must start with m/")
+    segments = path.split("/")[1:]
+    if not segments or len(segments) > 12:
+        raise ValueError("derivation path depth out of range")
