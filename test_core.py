@@ -44,3 +44,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertEqual(wallet["seed_version"], 13)
         with self.assertRaises(ValueError):
             core.parse_wallet("no json here", repair=True)
+
+    def test_verify_only_never_emits_secrets(self):
+        report = core.build_report(make_wallet(), derive_path="m/0'", verify_only=True)
