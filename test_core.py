@@ -47,3 +47,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
 
     def test_verify_only_never_emits_secrets(self):
         report = core.build_report(make_wallet(), derive_path="m/0'", verify_only=True)
+        self.assertTrue(report["verify_only"])
+        self.assertFalse(report["secrets_emitted"])
+        seed = report["records"][0]["seed"]
