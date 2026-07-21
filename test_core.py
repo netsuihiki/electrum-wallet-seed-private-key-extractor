@@ -50,3 +50,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertTrue(report["verify_only"])
         self.assertFalse(report["secrets_emitted"])
         seed = report["records"][0]["seed"]
+        self.assertTrue(str(seed).startswith("[redacted]:"))
+        self.assertNotIn("laboratory demo", json.dumps(report))
+
