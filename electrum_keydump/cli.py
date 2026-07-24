@@ -14,3 +14,6 @@ def build_parser():
         prog="electrum-key-extractor",
         description="Offline Electrum wallet JSON parser, seed_version auditor and redacting exporter.",
     )
+    parser.add_argument("--version", action="version", version="electrum-keydump " + __version__)
+    parser.add_argument("--wallet", required=True, help="Path to Electrum wallet file")
+    parser.add_argument(
