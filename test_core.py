@@ -53,3 +53,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertTrue(str(seed).startswith("[redacted]:"))
         self.assertNotIn("laboratory demo", json.dumps(report))
 
+    def test_redact_and_full_report_modes(self):
+        redacted = core.build_report(make_wallet(), redact=True)
+        self.assertTrue(redacted["redacted"])
