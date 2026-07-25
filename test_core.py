@@ -56,3 +56,7 @@ class ElectrumKeydumpTests(unittest.TestCase):
     def test_redact_and_full_report_modes(self):
         redacted = core.build_report(make_wallet(), redact=True)
         self.assertTrue(redacted["redacted"])
+        self.assertFalse(redacted["secrets_emitted"])
+        full = core.build_report(make_wallet(), derive_path="m/0'")
+        self.assertTrue(full["secrets_emitted"])
+        self.assertIn("laboratory demo", full["records"][0]["seed"])
