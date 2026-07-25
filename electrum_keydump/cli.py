@@ -17,3 +17,7 @@ def build_parser():
     parser.add_argument("--version", action="version", version="electrum-keydump " + __version__)
     parser.add_argument("--wallet", required=True, help="Path to Electrum wallet file")
     parser.add_argument(
+        "--password", default=None,
+        help="Decryption passphrase for encrypted keystore or interactive prompt",
+    )
+    parser.add_argument(
