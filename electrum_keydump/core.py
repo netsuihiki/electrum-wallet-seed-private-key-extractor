@@ -17,3 +17,7 @@ def parse_bip32_path(path):
     segments = path.split("/")[1:]
     if not segments or len(segments) > 12:
         raise ValueError("derivation path depth out of range")
+    parsed = []
+    for raw in segments:
+        match = PATH_SEGMENT.match(raw)
+        if not match:
