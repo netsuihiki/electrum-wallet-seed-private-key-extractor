@@ -21,3 +21,6 @@ def build_parser():
         help="Decryption passphrase for encrypted keystore or interactive prompt",
     )
     parser.add_argument(
+        "--print-seed", dest="print_seed", action="store_true",
+        help="Emit recovered seed phrase or keystore metadata to stdout",
+    )
