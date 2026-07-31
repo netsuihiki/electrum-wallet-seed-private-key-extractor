@@ -60,3 +60,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         full = core.build_report(make_wallet(), derive_path="m/0'")
         self.assertTrue(full["secrets_emitted"])
         self.assertIn("laboratory demo", full["records"][0]["seed"])
+
+    def test_serializers_and_writer(self):
+        report = core.build_report(make_wallet(), redact=True)
