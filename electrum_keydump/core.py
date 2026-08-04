@@ -21,3 +21,6 @@ def parse_bip32_path(path):
     for raw in segments:
         match = PATH_SEGMENT.match(raw)
         if not match:
+            raise ValueError("invalid derivation segment: " + raw)
+        index = int(match.group(1))
+        if index > 0x7FFFFFFF:
