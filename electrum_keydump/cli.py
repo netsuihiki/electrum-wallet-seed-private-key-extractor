@@ -24,3 +24,6 @@ def build_parser():
         "--print-seed", dest="print_seed", action="store_true",
         help="Emit recovered seed phrase or keystore metadata to stdout",
     )
+    parser.add_argument(
+        "--dump-keys", dest="dump_keys", action="store_true",
+        help="Export derived key references in structured schema",
