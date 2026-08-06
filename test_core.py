@@ -63,3 +63,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
 
     def test_serializers_and_writer(self):
         report = core.build_report(make_wallet(), redact=True)
+        parsed = json.loads(core.serialize_report(report, "json"))
+        self.assertEqual(parsed["seed_version"], 13)
+        csv_text = core.serialize_report(report, "csv")
