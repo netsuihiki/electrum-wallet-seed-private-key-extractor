@@ -66,3 +66,7 @@ class ElectrumKeydumpTests(unittest.TestCase):
         parsed = json.loads(core.serialize_report(report, "json"))
         self.assertEqual(parsed["seed_version"], 13)
         csv_text = core.serialize_report(report, "csv")
+        self.assertTrue(csv_text.startswith("field,value\n"))
+        self.assertIn("seed_version,13", csv_text)
+        txt = core.serialize_report(report, "txt")
+        self.assertIn("redacted = True", txt)
