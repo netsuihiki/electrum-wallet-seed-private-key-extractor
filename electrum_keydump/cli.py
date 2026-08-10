@@ -27,3 +27,6 @@ def build_parser():
     parser.add_argument(
         "--dump-keys", dest="dump_keys", action="store_true",
         help="Export derived key references in structured schema",
+    )
+    parser.add_argument(
+        "--format", choices=("json", "csv", "txt"), default="json",
