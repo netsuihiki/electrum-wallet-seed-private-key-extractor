@@ -24,3 +24,6 @@ def parse_bip32_path(path):
             raise ValueError("invalid derivation segment: " + raw)
         index = int(match.group(1))
         if index > 0x7FFFFFFF:
+            raise ValueError("derivation index out of range")
+        parsed.append({"index": index, "hardened": bool(match.group(2))})
+    return parsed
