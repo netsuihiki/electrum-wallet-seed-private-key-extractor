@@ -30,3 +30,7 @@ def build_parser():
     )
     parser.add_argument(
         "--format", choices=("json", "csv", "txt"), default="json",
+        help="Report format, default json",
+    )
+    parser.add_argument(
+        "--out", default="./report.json",
