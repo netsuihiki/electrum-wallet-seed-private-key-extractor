@@ -27,3 +27,6 @@ def parse_bip32_path(path):
             raise ValueError("derivation index out of range")
         parsed.append({"index": index, "hardened": bool(match.group(2))})
     return parsed
+
+
+def format_bip32_path(parsed):
