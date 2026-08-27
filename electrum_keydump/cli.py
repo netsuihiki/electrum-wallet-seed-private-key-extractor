@@ -34,3 +34,6 @@ def build_parser():
     )
     parser.add_argument(
         "--out", default="./report.json",
+        help="Output file path, default ./report.json",
+    )
+    parser.add_argument(
