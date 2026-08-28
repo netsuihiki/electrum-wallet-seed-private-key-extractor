@@ -70,3 +70,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         self.assertIn("seed_version,13", csv_text)
         txt = core.serialize_report(report, "txt")
         self.assertIn("redacted = True", txt)
+        with self.assertRaises(ValueError):
+            core.serialize_report(report, "yaml")
+
