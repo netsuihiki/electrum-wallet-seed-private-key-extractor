@@ -30,3 +30,7 @@ def parse_bip32_path(path):
 
 
 def format_bip32_path(parsed):
+    parts = ["m"]
+    for item in parsed:
+        suffix = "'" if item["hardened"] else ""
+        parts.append(str(item["index"]) + suffix)
