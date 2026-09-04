@@ -37,3 +37,6 @@ def build_parser():
         help="Output file path, default ./report.json",
     )
     parser.add_argument(
+        "--derive-path", dest="derive_path", default="m/0'",
+        help="BIP32 derivation path, default m/0'",
+    )
