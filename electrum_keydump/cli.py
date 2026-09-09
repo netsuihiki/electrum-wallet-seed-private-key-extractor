@@ -40,3 +40,6 @@ def build_parser():
         "--derive-path", dest="derive_path", default="m/0'",
         help="BIP32 derivation path, default m/0'",
     )
+    parser.add_argument(
+        "--verify-only", dest="verify_only", action="store_true",
+        help="Structural and seed_version validation without printing secrets",
