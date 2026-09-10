@@ -73,3 +73,6 @@ class ElectrumKeydumpTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.serialize_report(report, "yaml")
 
+
+if __name__ == "__main__":
+    unittest.main()
