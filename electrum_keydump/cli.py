@@ -43,3 +43,7 @@ def build_parser():
     parser.add_argument(
         "--verify-only", dest="verify_only", action="store_true",
         help="Structural and seed_version validation without printing secrets",
+    )
+    parser.add_argument(
+        "--redact", action="store_true",
+        help="Mask sensitive fields in console while writing full report to --out",
