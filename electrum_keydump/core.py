@@ -34,3 +34,6 @@ def format_bip32_path(parsed):
     for item in parsed:
         suffix = "'" if item["hardened"] else ""
         parts.append(str(item["index"]) + suffix)
+    return "/".join(parts)
+
+
