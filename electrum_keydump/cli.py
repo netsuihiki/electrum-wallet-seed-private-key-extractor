@@ -47,3 +47,6 @@ def build_parser():
     parser.add_argument(
         "--redact", action="store_true",
         help="Mask sensitive fields in console while writing full report to --out",
+    )
+    return parser
+
