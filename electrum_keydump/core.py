@@ -40,3 +40,6 @@ def format_bip32_path(parsed):
 def detect_seed_version(wallet):
     if not isinstance(wallet, dict):
         raise ValueError("wallet root must be a JSON object")
+    version = wallet.get("seed_version")
+    if version is None:
+        raise ValueError("seed_version is missing")
