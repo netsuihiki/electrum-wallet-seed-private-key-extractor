@@ -43,3 +43,7 @@ def detect_seed_version(wallet):
     version = wallet.get("seed_version")
     if version is None:
         raise ValueError("seed_version is missing")
+    if not isinstance(version, int) or version < 0:
+        raise ValueError("seed_version must be a non-negative integer")
+    return version
+
