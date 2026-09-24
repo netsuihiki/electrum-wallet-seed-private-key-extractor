@@ -50,3 +50,6 @@ def build_parser():
     )
     return parser
 
+
+def _resolve_passphrase(args, encrypted):
+    if args.password:
