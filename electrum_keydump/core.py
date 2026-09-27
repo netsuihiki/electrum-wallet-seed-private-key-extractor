@@ -47,3 +47,6 @@ def detect_seed_version(wallet):
         raise ValueError("seed_version must be a non-negative integer")
     return version
 
+
+def parse_wallet(raw, repair=False):
+    text = raw
