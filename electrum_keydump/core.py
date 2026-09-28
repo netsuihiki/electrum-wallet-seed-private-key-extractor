@@ -50,3 +50,6 @@ def detect_seed_version(wallet):
 
 def parse_wallet(raw, repair=False):
     text = raw
+    if repair:
+        text = text.replace("\ufeff", "").replace("\x00", "").strip()
+        start = text.find("{")
