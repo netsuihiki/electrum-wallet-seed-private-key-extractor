@@ -53,3 +53,6 @@ def build_parser():
 
 def _resolve_passphrase(args, encrypted):
     if args.password:
+        return args.password
+    if encrypted and sys.stdin.isatty():
+        return getpass.getpass("Wallet passphrase: ")
