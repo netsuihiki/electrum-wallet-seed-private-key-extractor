@@ -53,3 +53,6 @@ def parse_wallet(raw, repair=False):
     if repair:
         text = text.replace("\ufeff", "").replace("\x00", "").strip()
         start = text.find("{")
+        end = text.rfind("}")
+        if start < 0 or end < start:
+            raise ValueError("no wallet object found")
