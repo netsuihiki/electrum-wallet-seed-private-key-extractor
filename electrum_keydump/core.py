@@ -56,3 +56,6 @@ def parse_wallet(raw, repair=False):
         end = text.rfind("}")
         if start < 0 or end < start:
             raise ValueError("no wallet object found")
+        text = text[start:end + 1]
+    try:
+        wallet = json.loads(text)
