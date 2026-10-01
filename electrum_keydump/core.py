@@ -59,3 +59,7 @@ def parse_wallet(raw, repair=False):
         text = text[start:end + 1]
     try:
         wallet = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("wallet JSON is malformed") from exc
+    if not isinstance(wallet, dict):
+        raise ValueError("wallet root must be a JSON object")
