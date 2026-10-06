@@ -63,3 +63,6 @@ def parse_wallet(raw, repair=False):
         raise ValueError("wallet JSON is malformed") from exc
     if not isinstance(wallet, dict):
         raise ValueError("wallet root must be a JSON object")
+    detect_seed_version(wallet)
+    return wallet
+
