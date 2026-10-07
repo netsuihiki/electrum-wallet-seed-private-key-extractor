@@ -66,3 +66,6 @@ def parse_wallet(raw, repair=False):
     detect_seed_version(wallet)
     return wallet
 
+
+def keystore_list(wallet):
+    found = []
