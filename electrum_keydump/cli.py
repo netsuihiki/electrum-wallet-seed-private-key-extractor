@@ -56,3 +56,6 @@ def _resolve_passphrase(args, encrypted):
         return args.password
     if encrypted and sys.stdin.isatty():
         return getpass.getpass("Wallet passphrase: ")
+    return None
+
+
