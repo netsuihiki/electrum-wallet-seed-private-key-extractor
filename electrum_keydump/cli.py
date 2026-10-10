@@ -59,3 +59,7 @@ def _resolve_passphrase(args, encrypted):
     return None
 
 
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
