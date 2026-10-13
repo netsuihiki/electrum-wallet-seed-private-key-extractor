@@ -63,3 +63,6 @@ def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        raw = Path(args.wallet).read_text(encoding="utf8", errors="replace")
+        wallet = core.parse_wallet(raw, repair=True)
+        structural = core.verify_wallet(wallet)
