@@ -69,3 +69,6 @@ def parse_wallet(raw, repair=False):
 
 def keystore_list(wallet):
     found = []
+    direct = wallet.get("keystore")
+    if isinstance(direct, dict):
+        found.append(direct)
