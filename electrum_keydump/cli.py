@@ -66,3 +66,6 @@ def main(argv=None):
         raw = Path(args.wallet).read_text(encoding="utf8", errors="replace")
         wallet = core.parse_wallet(raw, repair=True)
         structural = core.verify_wallet(wallet)
+        pass_value = _resolve_passphrase(args, structural["encrypted"])
+        if structural["encrypted"] and pass_value is None:
+            raise ValueError("encrypted keystore requires a passphrase")
