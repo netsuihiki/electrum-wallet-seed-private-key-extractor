@@ -69,3 +69,6 @@ def main(argv=None):
         pass_value = _resolve_passphrase(args, structural["encrypted"])
         if structural["encrypted"] and pass_value is None:
             raise ValueError("encrypted keystore requires a passphrase")
+        validate_path = core.parse_bip32_path(args.derive_path)
+        args.derive_path = core.format_bip32_path(validate_path)
+        report = core.build_report(
