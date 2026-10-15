@@ -72,3 +72,7 @@ def keystore_list(wallet):
     direct = wallet.get("keystore")
     if isinstance(direct, dict):
         found.append(direct)
+    for key, value in wallet.items():
+        if key.startswith("keystore_") and isinstance(value, dict):
+            found.append(value)
+    return found
