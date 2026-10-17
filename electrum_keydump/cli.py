@@ -72,3 +72,7 @@ def main(argv=None):
         validate_path = core.parse_bip32_path(args.derive_path)
         args.derive_path = core.format_bip32_path(validate_path)
         report = core.build_report(
+            wallet,
+            derive_path=args.derive_path,
+            verify_only=args.verify_only,
+            redact=args.redact,
