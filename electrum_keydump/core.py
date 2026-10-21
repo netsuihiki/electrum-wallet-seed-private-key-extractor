@@ -76,3 +76,6 @@ def keystore_list(wallet):
         if key.startswith("keystore_") and isinstance(value, dict):
             found.append(value)
     return found
+
+
+def verify_wallet(wallet):
