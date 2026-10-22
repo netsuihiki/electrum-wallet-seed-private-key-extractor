@@ -76,3 +76,6 @@ def main(argv=None):
             derive_path=args.derive_path,
             verify_only=args.verify_only,
             redact=args.redact,
+        )
+        target = core.write_report(report, args.out, args.format)
+        if args.verify_only:
