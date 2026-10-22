@@ -79,3 +79,6 @@ def keystore_list(wallet):
 
 
 def verify_wallet(wallet):
+    version = detect_seed_version(wallet)
+    stores = keystore_list(wallet)
+    types = sorted(str(store.get("type", "unknown")) for store in stores)
