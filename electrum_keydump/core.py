@@ -82,3 +82,6 @@ def verify_wallet(wallet):
     version = detect_seed_version(wallet)
     stores = keystore_list(wallet)
     types = sorted(str(store.get("type", "unknown")) for store in stores)
+    encrypted = any(bool(store.get("encrypted")) for store in stores) or bool(wallet.get("encrypted"))
+    return {
+        "valid": bool(stores),
