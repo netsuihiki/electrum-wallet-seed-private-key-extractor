@@ -82,3 +82,6 @@ def main(argv=None):
             print("verify-only:", "valid" if structural["valid"] else "invalid")
             print("seed_version:", structural["seed_version"])
             print("report:", target)
+            return 0
+        if args.print_seed or args.dump_keys:
+            summary = {
