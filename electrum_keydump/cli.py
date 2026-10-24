@@ -79,3 +79,6 @@ def main(argv=None):
         )
         target = core.write_report(report, args.out, args.format)
         if args.verify_only:
+            print("verify-only:", "valid" if structural["valid"] else "invalid")
+            print("seed_version:", structural["seed_version"])
+            print("report:", target)
