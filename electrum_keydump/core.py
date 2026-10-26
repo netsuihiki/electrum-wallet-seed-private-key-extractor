@@ -89,3 +89,6 @@ def verify_wallet(wallet):
         "wallet_type": str(wallet.get("wallet_type", "standard")),
         "keystore_types": types,
         "keystore_count": len(stores),
+        "encrypted": encrypted,
+    }
+
