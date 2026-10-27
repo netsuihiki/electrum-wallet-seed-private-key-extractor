@@ -92,3 +92,6 @@ def verify_wallet(wallet):
         "encrypted": encrypted,
     }
 
+
+def _mask(value, redact):
+    if not redact or value is None:
