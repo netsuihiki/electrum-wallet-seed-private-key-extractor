@@ -85,3 +85,7 @@ def main(argv=None):
             return 0
         if args.print_seed or args.dump_keys:
             summary = {
+                "seed_version": report["seed_version"],
+                "derive_path": report["derive_path"],
+                "records": report["records"],
+            }
