@@ -95,3 +95,6 @@ def verify_wallet(wallet):
 
 def _mask(value, redact):
     if not redact or value is None:
+        return value
+    text = str(value)
+    digest = hashlib.sha256(text.encode("utf8")).hexdigest()[:8]
