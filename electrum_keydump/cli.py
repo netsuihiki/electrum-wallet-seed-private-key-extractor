@@ -89,3 +89,6 @@ def main(argv=None):
                 "derive_path": report["derive_path"],
                 "records": report["records"],
             }
+            if args.redact:
+                print(json.dumps(summary, indent=2, sort_keys=True))
+            else:
