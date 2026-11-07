@@ -98,3 +98,7 @@ def _mask(value, redact):
         return value
     text = str(value)
     digest = hashlib.sha256(text.encode("utf8")).hexdigest()[:8]
+    return MASK + ":" + digest
+
+
+def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
