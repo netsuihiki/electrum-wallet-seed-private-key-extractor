@@ -92,3 +92,6 @@ def main(argv=None):
             if args.redact:
                 print(json.dumps(summary, indent=2, sort_keys=True))
             else:
+                print("seed_version:", report["seed_version"])
+                for record in report["records"]:
+                    if args.print_seed:
