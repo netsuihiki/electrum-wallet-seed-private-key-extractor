@@ -95,3 +95,6 @@ def main(argv=None):
                 print("seed_version:", report["seed_version"])
                 for record in report["records"]:
                     if args.print_seed:
+                        print("seed:", record["seed"])
+                    if args.dump_keys:
+                        for key in record["keys"]:
