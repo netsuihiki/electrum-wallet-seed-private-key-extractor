@@ -98,3 +98,7 @@ def main(argv=None):
                         print("seed:", record["seed"])
                     if args.dump_keys:
                         for key in record["keys"]:
+                            print("key:", key["path"], key["key_ref"])
+        print("report:", target)
+        return 0
+    except (ValueError, OSError) as exc:
