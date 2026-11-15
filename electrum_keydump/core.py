@@ -105,3 +105,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
     parsed_path = parse_bip32_path(derive_path)
     structural = verify_wallet(wallet)
     hide = bool(verify_only or redact)
+    report = {
+        "seed_version": structural["seed_version"],
+        "wallet_type": structural["wallet_type"],
