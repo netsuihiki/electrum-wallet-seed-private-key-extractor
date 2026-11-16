@@ -111,3 +111,7 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
         "keystore_types": structural["keystore_types"],
         "encrypted": structural["encrypted"],
         "verify_only": bool(verify_only),
+        "redacted": bool(redact),
+        "derive_path": format_bip32_path(parsed_path),
+        "secrets_emitted": False,
+        "records": [],
