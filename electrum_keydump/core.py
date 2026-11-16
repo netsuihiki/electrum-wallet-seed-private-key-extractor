@@ -108,3 +108,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
     report = {
         "seed_version": structural["seed_version"],
         "wallet_type": structural["wallet_type"],
+        "keystore_types": structural["keystore_types"],
+        "encrypted": structural["encrypted"],
+        "verify_only": bool(verify_only),
