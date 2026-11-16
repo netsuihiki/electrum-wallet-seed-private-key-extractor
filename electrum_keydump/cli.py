@@ -102,3 +102,6 @@ def main(argv=None):
         print("report:", target)
         return 0
     except (ValueError, OSError) as exc:
+        print("error:", exc, file=sys.stderr)
+        return 1
+
