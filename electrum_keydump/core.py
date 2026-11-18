@@ -115,3 +115,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
         "derive_path": format_bip32_path(parsed_path),
         "secrets_emitted": False,
         "records": [],
+    }
+    for position, store in enumerate(keystore_list(wallet)):
+        record = {
