@@ -121,3 +121,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
             "slot": position,
             "type": str(store.get("type", "unknown")),
             "seed": _mask(store.get("seed"), hide),
+            "keys": [],
+        }
+        keys = store.get("keys")
