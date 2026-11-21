@@ -124,3 +124,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
             "keys": [],
         }
         keys = store.get("keys")
+        if isinstance(keys, list):
+            for item in keys:
+                if not isinstance(item, dict):
