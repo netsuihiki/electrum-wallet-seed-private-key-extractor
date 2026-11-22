@@ -131,3 +131,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
                 record["keys"].append(
                     {
                         "path": str(item.get("path", "m/0'")),
+                        "key_ref": _mask(item.get("key_ref"), hide),
+                    }
+                )
