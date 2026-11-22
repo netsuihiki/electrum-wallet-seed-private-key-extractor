@@ -127,3 +127,7 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
         if isinstance(keys, list):
             for item in keys:
                 if not isinstance(item, dict):
+                    continue
+                record["keys"].append(
+                    {
+                        "path": str(item.get("path", "m/0'")),
