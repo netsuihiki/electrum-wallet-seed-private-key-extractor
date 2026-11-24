@@ -140,3 +140,7 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
     return report
 
 
+def _flatten(prefix, value, rows):
+    if isinstance(value, dict):
+        for key in sorted(value):
+            child = prefix + "." + key if prefix else key
