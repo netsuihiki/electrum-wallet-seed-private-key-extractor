@@ -137,3 +137,6 @@ def build_report(wallet, derive_path="m/0'", verify_only=False, redact=False):
         report["records"].append(record)
     if not hide and any(record["seed"] is not None for record in report["records"]):
         report["secrets_emitted"] = True
+    return report
+
+
