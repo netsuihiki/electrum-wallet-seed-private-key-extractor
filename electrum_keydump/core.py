@@ -144,3 +144,6 @@ def _flatten(prefix, value, rows):
     if isinstance(value, dict):
         for key in sorted(value):
             child = prefix + "." + key if prefix else key
+            _flatten(child, value[key], rows)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
