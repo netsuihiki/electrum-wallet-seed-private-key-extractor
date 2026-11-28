@@ -147,3 +147,6 @@ def _flatten(prefix, value, rows):
             _flatten(child, value[key], rows)
     elif isinstance(value, list):
         for index, item in enumerate(value):
+            _flatten("%s[%d]" % (prefix, index), item, rows)
+    else:
+        rows.append((prefix, value))
