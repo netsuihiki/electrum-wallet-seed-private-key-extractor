@@ -150,3 +150,6 @@ def _flatten(prefix, value, rows):
             _flatten("%s[%d]" % (prefix, index), item, rows)
     else:
         rows.append((prefix, value))
+
+
+def serialize_report(report, fmt="json"):
