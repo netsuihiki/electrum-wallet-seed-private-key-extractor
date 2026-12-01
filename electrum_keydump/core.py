@@ -153,3 +153,7 @@ def _flatten(prefix, value, rows):
 
 
 def serialize_report(report, fmt="json"):
+    fmt = (fmt or "json").lower()
+    if fmt == "json":
+        return json.dumps(report, indent=2, sort_keys=True)
+    rows = []
