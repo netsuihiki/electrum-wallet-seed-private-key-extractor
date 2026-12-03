@@ -157,3 +157,6 @@ def serialize_report(report, fmt="json"):
     if fmt == "json":
         return json.dumps(report, indent=2, sort_keys=True)
     rows = []
+    _flatten("", report, rows)
+    if fmt == "csv":
+        buffer = io.StringIO()
