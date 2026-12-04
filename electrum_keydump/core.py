@@ -166,3 +166,7 @@ def serialize_report(report, fmt="json"):
             writer.writerow([key, value])
         return buffer.getvalue().rstrip("\n")
     if fmt == "txt":
+        return "\n".join("%s = %s" % (key, value) for key, value in rows)
+    raise ValueError("unsupported report format")
+
+
