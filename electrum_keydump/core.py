@@ -160,3 +160,6 @@ def serialize_report(report, fmt="json"):
     _flatten("", report, rows)
     if fmt == "csv":
         buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\n")
+        writer.writerow(["field", "value"])
+        for key, value in rows:
