@@ -163,3 +163,6 @@ def serialize_report(report, fmt="json"):
         writer = csv.writer(buffer, lineterminator="\n")
         writer.writerow(["field", "value"])
         for key, value in rows:
+            writer.writerow([key, value])
+        return buffer.getvalue().rstrip("\n")
+    if fmt == "txt":
