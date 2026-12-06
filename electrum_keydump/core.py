@@ -170,3 +170,6 @@ def serialize_report(report, fmt="json"):
     raise ValueError("unsupported report format")
 
 
+def write_report(report, destination, fmt="json"):
+    target = Path(destination)
+    target.parent.mkdir(parents=True, exist_ok=True)
