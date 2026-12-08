@@ -173,3 +173,6 @@ def serialize_report(report, fmt="json"):
 def write_report(report, destination, fmt="json"):
     target = Path(destination)
     target.parent.mkdir(parents=True, exist_ok=True)
+    rendered = serialize_report(report, fmt)
+    target.write_text(rendered + "\n", encoding="utf8")
+    return target
